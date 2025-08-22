@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lirik Lagu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #fef2f2; /* Warna latar belakang pink muda */
+            color: #4a5568; /* Warna teks abu-abu gelap */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        .lyrics-container {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        .lyrics-title {
+            font-family: 'Charmonman', cursive;
+            font-weight: bold;
+            color: #db2777; /* Pink gelap */
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .lyrics-artist {
+            font-size: 1.2rem;
+            color: #a78bfa; /* Ungu sedang */
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .lyrics-text {
+            white-space: pre-wrap; /* Mempertahankan spasi dan baris baru */
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-height: 400px; /* Batasi tinggi lirik */
+            overflow-y: auto; /* Gulir jika lirik panjang */
+            padding: 0 1rem;
+        }
+        .lyrics-text::-webkit-scrollbar {
+            width: 8px; /* Lebar scrollbar */
+        }
+        .lyrics-text::-webkit-scrollbar-track {
+            background: #fce7f3; /* Warna track scrollbar pink terang */
+            border-radius: 10px;
+        }
+        .lyrics-text::-webkit-scrollbar-thumb {
+            background: #f06292; /* Warna thumb scrollbar pink */
+            border-radius: 10px;
+        }
+        .lyrics-text::-webkit-scrollbar-thumb:hover {
+            background: #db2777; /* Warna thumb scrollbar pink lebih gelap saat hover */
+        }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background-color: #f06292; /* Pink terang */
+            color: white;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 1.5rem;
+        }
+        .back-button:hover {
+            background-color: #db2777; /* Pink lebih gelap */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="lyrics-container">
+        <h1 class="lyrics-title" id="songTitle">Judul Lagu</h1>
+        <p class="lyrics-artist" id="songArtist">Nama Artis</p>
+
+        <div class="mb-6">
+            <audio controls class="w-full max-w-xs mx-auto block rounded-lg shadow-sm">
+                <source src="https://files.cloudkuimages.guru/audios/FoEzypkC.mp3" type="audio/mpeg">
+                Maaf, browser Anda tidak mendukung elemen audio.
+            </audio>
+        </div>
+
+        <div class="lyrics-text" id="lyricsContent">
+            <p>Ini adalah tempat di mana lirik lagu akan ditampilkan.</p>
+            <p>Anda bisa mengganti teks ini dengan lirik asli lagu favorit Anda.</p>
+            <p>Setiap baris lirik bisa Anda tulis di sini.</p>
+            <p>Selamat menikmati musik dan liriknya!</p>
+        </div>
+        <a href="halaman.html" class="back-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left mr-2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Kembali ke Profil
+        </a>
+    </div>
+
+    <script>
+        // JavaScript untuk memuat lirik secara dinamis dari URL atau data lain
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            // Default judul lagu adalah "Cintamu Sepahit Topi Miring" jika tidak ada di URL
+            const title = urlParams.get('title') || 'Cintamu Sepahit Topi Miring'; 
+            // Default nama artis adalah "Roddy Ricch" jika tidak ada di URL
+            const artist = urlParams.get('artist') || 'Roddy Ricch'; 
+            const lyrics = urlParams.get('lyrics') || 
+                encodeURIComponent(`Sengkuni leda-lede
+Mimpin baris ngarep dhewe
+Eh barisane menggok
+Sengkuni kok malah ndheprok
+Nong eh nong ji nong ro
+Senja di desa Baron
+Matahari tenggelam di dalam kemaron
+Lembu betina lari melompat-lompat
+Dikejar-kejar anaknya yang kecil meloncat
+Senja lucu dengan kasih sayang ibu dan anak
+Langit senja mengandung sapi beranak
+Terpesona Ranto melihat
+Ia tertawa bergelak
+Dan berubah jadi Ranto Gudel
+Sang pelawak Dadi Marmoyo
+Di panggung ketoprak
+Ranto Gudel meminum arak
+Terendam di dalam ciu
+Birahinya berubah jadi biru
+Diajaknya Nyai Dasima bercinta
+Dengan cinta sepahit topi Miringnya
+Layar dibuka turun hujan gembukan
+Dewi Mlenuk jembuk datang
+Membawa seguling roti cakwe
+Marmoyo rebah terguling tidur
+Di pangkuan Nyai Dasima
+Yang sekeras ciu cangkol buah dadanya
+Ke mana Ranto Gudel pergi
+Panggung selalu harum dengan arak yang wangi
+Di Sriwedari jadi petruk
+Garengnya diajak mabuk
+Begongnya menggeloyor
+Semar jualan ciu cangkol
+Dengan terang lampu semprong
+Pak Mloyo memukul kenong
+Nong ji nong ro nong ji nong
+Sengkuni leda-lede
+Mimpin baris ngarep dhewe
+Eh barisane menggok
+Sengkuni kok malah ndheprok
+Nong eh nong ji nong ro
+Giginya ompong menggerong
+Ranto Gudel Mendehem nyungsep
+Thuyul gundhul ke sana sini mengempit gendul
+Gendruwo thela-thelo tampak loyo
+Jlangkong jalannya miring-miring eh dhoyong
+Belum selesai menabuh
+Nong ji nong ro
+Pak Mloyo terguling ke Bengawan Solo
+Dengan irama alunan nong ji nong ro
+Pak Mloyo pulang jalannya geloyoran
+Sengkuni leda-lede
+Mimpin baris ngarep dhewe
+Eh barisane menggok
+Sengkuni kok malah ndheprok
+Ranto Gudel meminum arak bekonang
+Mengantar gadis pulang berdandan bidan
+Roknya putih bajunya putih
+Serba putih lebih daripada peri
+Tiba di pinggir kali
+Ranto Gudel diajak belok ke kiri
+Dhemit elek a’u tenan
+Ngumpat Ranto Gudel geram
+Ia marah terendam arak bekonang
+Hampir saja aku bercinta dengan setan
+Cinta manusia seperti Umbul Beking
+Dulu bening sekarang keruh
+Ranto Gudel dengan empat istrinya
+Tak pernah abadi cintanya
+Sengkuni leda-lede
+Mimpin baris ngarep dhewe
+Eh barisane menggok
+Sengkuni kok malah ndheprok
+Nong eh nong ji nong ro
+Memang enak jadi wedhus daripada manusia
+Bila mati dikubur di gundukan tanah
+Kepalanya dikencingi wedhus yang merumput
+Nasib manusia hanya sengsara
+Oh mengapa kita mesti bersusah
+Coba hiduplah seperti Ki Joko Lelur
+Siangnya melamun me-minum limun
+Malam beranjak bangun minum berminum
+Lapen ciu cangkol arak bekonang dituang
+Botol cangkol dipasangnya setiap sudut rumah
+Apa guna tuk takut tikus-tikus rupanya
+Oh mengenang bayangan di masa tuanya
+Ciu cangkol hanyalah spiritus tuk usir tikus
+Padahal dulu ku meminumnya sampai mampus
+Sengkuni leda-lede
+Mimpin baris ngarep dhewe
+Eh barisane menggok
+Sengkuni kok malah ndheprok
+Nong eh nong ji nong ro
+Sengkuni leda-lede
+Mimpin baris ngarep dhewe
+Eh barisane menggok
+Sengkuni kok malah ndheprok
+Nong eh nong ji nong ro`);
+
+            document.getElementById('songTitle').textContent = title;
+            document.getElementById('songArtist').textContent = artist;
+            // Menggunakan decodeURIComponent untuk memastikan karakter khusus ditampilkan dengan benar
+            document.getElementById('lyricsContent').innerHTML = decodeURIComponent(lyrics); 
+        });
+    </script>
+</body>
+</html>
